@@ -1,0 +1,28 @@
+# Output and verification contract
+
+Final docs are `docs/PROJECT_OVERVIEW.md` and `docs/DD.md`. Split DD only on explicit request. Working files (queue, scan, scoped evidence packets, optional native mapper docs) are not additional final deliverables. Do not delete existing files or upstream evidence automatically. Write Vietnamese; keep actual technical terms, identifiers, endpoint paths and enum values. No speculative business logic or confidential values. Record source scope, Git SHA, dirty status and verification date. For each significant assertion cite `relative/path:line-range` and `Class#method` or equivalent. A Git SHA anchors lines; dirty/untracked changes must be noted. Source and tests are evidence of implemented behavior, not proof of deployed behavior.
+
+Labels: `OBSERVED` = source/config/test evidence; `INFERRED` = reasoned interpretation, not confirmed intent; `UNKNOWN` = missing evidence; `NEEDS_CONFIRMATION` = ask domain owner. Preserve upstream unknown markers as questions. External unavailable services are explicit boundaries. No guessing runtime configuration or historical rationale.
+
+## Project references and cross-checking
+
+When `docs/references/` or explicitly authorized local reference paths are available, distinguish intended/previous design from current implemented behavior. Read only scoped sections, without modifying original inputs. A document can support a statement about requirements or historical design; it cannot by itself prove implementation. A test describes expected or tested behavior; do not claim it passed unless execution evidence exists. If no references are provided, continue source-only and omit comparison tables (or mark not applicable). If references are present but unreadable, record the limitation and use UNKNOWN for affected comparisons.
+
+- Cite source as `relative/path:line-range` and symbol at recorded revision. Cite reference documents by repository-relative path (or explicitly authorized local alias), heading/section/page/sheet and version/date if known. Do not invent page or line numbers. Include a compact source pointer or SRC ID for each comparison.
+- Record `MATCH` when the specific referenced requirement and current evidenced implementation agree within the scoped comparison; `CONFLICT` when evidence demonstrates a material discrepancy; `UNKNOWN` when evidence is incomplete or inaccessible. These are comparison results, not evidence confidence labels. Never treat an unimplemented or untraced requirement as implemented. When both sides are known but contradictory, preserve both; ask for clarification of intent, do not modify code or original documents. A conflict may coexist with VERIFIED (reviewed and correctly documented, not resolved or compliant).
+- Use stable comparison IDs (e.g. BF-01-C01) linked to relevant step/rule IDs and unresolved questions. For project-wide findings use OV-C01 etc. Do not duplicate detailed flow comparisons into Overview; link to the corresponding DD section. When no code reference exists, explicitly state why it is UNKNOWN.
+- Keep a compact inventory and per-task reference path/version/fingerprint/section pointers in STATE or scoped evidence. Use a local content fingerprint (e.g. Git `hash-object --no-filters -- <path>` or an available SHA-256 tool) without uploading or writing Git objects; record algorithm, and mark unknown if unavailable. Track index and files, including untracked inputs. Compare old and current fingerprint/inventory during refresh; record affected tasks and rationale, preserve existing evidence and human confirmations as history. Do not mark unrelated tasks stale solely because a document exists. Never store original document text or secrets in state.
+
+## DD detailed table
+
+Use one row per meaningful business step, stable IDs (01, 02, 02a, 02b etc.). Every branch has a guard and next step or terminal outcome. The main table has columns: Bước | Thành phần xử lý | Input | Logic xử lý chi tiết | Output / Bước tiếp | Xử lý ngoại lệ | Source Code. Use numbered clauses in the logic cell, not vague method lists. Use HTML `<br>` within Markdown cells where renderer supports it, otherwise semicolon-separated clauses. Escape pipe characters in cells. Split steps into substeps if a cell grows unwieldy. Do not turn the main table into prose. For narrower screens use a reference ID in last column and a separate source reference table. IDs in Flowchart, Sequence Diagram, step table, rules, state, DB and integration/exception tables must match. Cross-check all paths including async branches, no falsely linear diagrams. Use only evidence-backed diagrams. Do not include empty irrelevant sections; mark not applicable with reason, or UNKNOWN.
+
+## Review checklist
+
+- Confirm every meaningful flow/sequence node corresponds to a table step and vice versa, or label supporting interactions.
+- Confirm actual entry point and method names, guards, successful/failed paths and data writes.
+- Confirm transaction boundary, event delivery and external interactions only when evidenced; no assumed retry, DLQ or rollback.
+- Confirm evidence paths exist and anchor to recorded source revision; distinguish test evidence from runtime facts.
+- Confirm Overview and DD catalog agree; preserve prior human-authored sections.
+- If project references exist, confirm document citations, intended vs implemented behavior, comparison labels and open conflict IDs. Verify relevant reference fingerprints or mark STALE/UNKNOWN as appropriate. Do not conflate VERIFIED documentation with resolved business conflicts.
+- Record unresolved questions, accessible scope, unrun tests and whether review was independent. No app code change or external calls. Mark VERIFIED only for reviewed scope.

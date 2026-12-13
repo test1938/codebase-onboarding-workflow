@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "acquire-codebase-knowledge": {
+      "commit": "661f6a79af554bc8dde726805b757a35b3a6224a",
+      "computedHash": "70d25e06e176bd7010562256ecb752f7aaa777d65cec3776c66ccc762847b8f2",
+      "installMode": "copy",
+      "skillPath": "skills/acquire-codebase-knowledge/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "documentation-writer": {
+      "commit": "661f6a79af554bc8dde726805b757a35b3a6224a",
+      "computedHash": "b2de0a266264b7a994d9bf1b771d3b35ab3780d16ccd658ffceb2936d3df1db6",
+      "installMode": "copy",
+      "skillPath": "skills/documentation-writer/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "domain-modeling": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "0309daaa3e5520b6a1d9c8496bb20284c478748148910730294311ee5690e364",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grill-with-docs": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
+      "installMode": "copy",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grilling": {
+      "commit": "7dd7987c1ed67ba8703b93955830fc755546ec21",
+      "computedHash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
+      "installMode": "copy",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
